@@ -230,7 +230,7 @@
   },
   {
     "slug": "frontierml",
-    "name": "FrontierML",
+    "name": "FrontierML (Induction Labs)",
     "creator": "Induction Labs",
     "measures": "Agentic ML engineering across 21 tasks, each run at three compute budgets",
     "verdict": "Flawed",
@@ -319,5 +319,50 @@
     },
     "benchmark_url": "https://lab.einsia.ai/ai4ai/",
     "benchmark_label": "lab.einsia.ai/ai4ai"
+  },
+  {
+    "slug": "openworldengineer",
+    "name": "OpenWorldEngineer",
+    "creator": "Mercor",
+    "measures": "Agents doing long-horizon engineering and research projects, 8 attempts on each of 26 tasks",
+    "verdict": "Verified",
+    "reviewed": "Nov. 18, 2026",
+    "defects": 1,
+    "inspected": 26,
+    "unit": "tasks",
+    "summary": "1 of 26 tasks has a confirmed scoring defect, below the 20% threshold. GPT-6.2 Astra's lead is robust; the models in 3rd to 6th place are a statistical tie.",
+    "rubric": {
+      "reviewability": [
+        "cav",
+        "Pass",
+        "Tasks, verifiers and all 3,328 attempts public; repo revised after the runs"
+      ],
+      "scoring": [
+        "cav",
+        "Pass",
+        "1/26 tasks; untold reward curve changes one winner"
+      ],
+      "consistency": [
+        "cav",
+        "Partial",
+        "Infra failures scored despite docs; two tasks regraded after the runs with changed rules or grader"
+      ],
+      "elicitation": [
+        "pass",
+        "Pass",
+        "Same harness, 8 attempts per task"
+      ],
+      "bias": [
+        "cav",
+        "Partial",
+        "One model's headline score computed differently; 6 exploit zeros under rules agents weren't given"
+      ]
+    },
+    "section": "engineering-benchmarks",
+    "creator_links": {
+      "Mercor": "https://mercor.com"
+    },
+    "benchmark_url": "https://openworldengineer.mercor.com/",
+    "benchmark_label": "openworldengineer.mercor.com"
   }
 ]

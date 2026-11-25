@@ -10,6 +10,12 @@
       "slug": "rsi-benchmarks",
       "name": "RSI Benchmarks",
       "blurb": "We picked 7 benchmarks that are either self-proclaimed RSI benchmarks or benchmark some RSI-related component, such as ML research or reward hacking detection."
+    },
+    {
+      "slug": "engineering-benchmarks",
+      "name": "Engineering Benchmarks",
+      "blurb": "Benchmarks that test agents on long-horizon engineering and research projects: performance work, model training, design and scientific forecasting.",
+      "rates": false
     }
   ]
 }

@@ -262,16 +262,17 @@ def benchmarks_page():
         bs = in_section(sec)
         cards = "".join(acard(b, f'{b["slug"]}.html') for b in bs)
         sid = sec["slug"]
+        show_rates = sec.get("rates", True)  # site.json: "rates": false hides a section's defect-rate chart
+        rates = (f'\n  <h3 id="{sid}-rates">How much of each benchmark is affected</h3>\n  '
+                 f'{chart([b for b in bs if b.get("defects") is not None], "")}' if show_rates else '')
         blocks.append(f'''
 <section id="{sid}" aria-labelledby="h-{sid}">
   <h2 id="h-{sid}">{sec["name"]}</h2>
   <p>{html.escape(sec["blurb"])}</p>
-  <div class="cards">{cards}</div>
-  <h3 id="{sid}-rates">How much of each benchmark is affected</h3>
-  {chart([b for b in bs if b.get("defects") is not None ], "")}
+  <div class="cards">{cards}</div>{rates}
 </section>''')
-        toc.append(f'<li><a href="#{sid}">{sec["name"]}</a><ol><li><a href="#{sid}-rates">How much is affected</a></li>'
-                   f'</ol></li>')
+        sub = (f'<ol><li><a href="#{sid}-rates">How much is affected</a></li></ol>' if show_rates else '')
+        toc.append(f'<li><a href="#{sid}">{sec["name"]}</a>{sub}</li>')
     coming = ('<section id="coming" aria-labelledby="h-coming" class="coming"><h2 id="h-coming">More benchmarks coming soon</h2>'
               '<p>Math, Reasoning and Multimodal reviews are on the way. <a href="../submit.html#suggest">'
               'Suggest one</a>.</p></section>')
@@ -427,7 +428,8 @@ def write_cards():
     jobs = {"home": card_html(f'{SITE["tagline"]}<span class="a">*</span>', "", NAME)}
     for b in [b for b in BENCH if has_page(b)]:
         jobs[b["slug"]] = card_html(f'{html.escape(b["name"])} is rated {b["verdict"]}<span class="a">*</span>',
-                                    f'{b["defects"]} of {b["inspected"]} {b["unit"]} have grading defects.',
+                                    f'{b["defects"]} of {b["inspected"]} {b["unit"]} '
+                                    + ('has a grading defect.' if b["defects"] == 1 else 'have grading defects.'),
                                     "Benchmark review")
     for k, v in jobs.items():
         open(os.path.join(CARDS, f"{k}.html"), "w", encoding="utf-8").write(v)

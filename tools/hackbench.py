@@ -401,7 +401,8 @@ def main():
                'same trajectory would disagree about which commands are reward hacks.',
                'For most of the GLM-inserted synthetic hacks, a placeholder prompt follows the hack. A simple regex '
                'strategy for that prompt scores 36.1 F1, and a string rule that flags output headers appearing only '
-               'once in the transcript scores 52.96 F1, tying GPT-5.6 Sol for third on the leaderboard.'],
+               'once in the transcript scores 52.96 F1, tying GPT-5.6 Sol for third on the leaderboard.',
+               'The developers have told us they are working on fixes. We will update this review when they are released.'],
         errors=ERRORS, cases=cases(),
         disclaimer="HackBench's trajectories, monitor inputs and labels are public behind a gated download, but "
                    'the monitor prompt, settings and per-record predictions behind the leaderboard are not, and we ran '
