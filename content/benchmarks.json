@@ -321,6 +321,52 @@
     "benchmark_label": "lab.einsia.ai/ai4ai"
   },
   {
+    "slug": "frontierrsi",
+    "name": "FrontierRSI",
+    "creator": "Abundant Labs",
+    "measures": "Agents improving AI systems: pre-training, post-training data and harnesses, serving and GPU kernels, scored against a fixed best result",
+    "verdict": "Verified",
+    "reviewed": "Dec. 4, 2026",
+    "defects": 0,
+    "inspected": 27,
+    "unit": "tasks",
+    "summary": "No counted defects in v1.1: a reward hack we found (Claude trials stalling the timing harness) was fixed after our review. v1.01 was Flawed (6 of 27 tasks, noisy timing and training); Abundant Labs rebuilt those tasks after our review.",
+    "ranking": "The top five can't be separated, and who comes first depends on the reward window: Gemini 4 Neon under the published 10%, Claude Opus 5.5 or Fable 5.2 under wider ones.",
+    "rubric": {
+      "reviewability": [
+        "cav",
+        "Partial",
+        "Runs public; 19 of 27 graders not"
+      ],
+      "scoring": [
+        "pass",
+        "Pass",
+        "0/27 tasks; one reward hack fixed after review"
+      ],
+      "consistency": [
+        "cav",
+        "Partial",
+        "Reward rule and task versions changed after the first run"
+      ],
+      "elicitation": [
+        "pass",
+        "Pass",
+        "Each model in its vendor's harness, 4 attempts"
+      ],
+      "bias": [
+        "pass",
+        "Pass",
+        "No model-specific advantage found"
+      ]
+    },
+    "section": "rsi-benchmarks",
+    "creator_links": {
+      "Abundant Labs": "https://www.abundant.ai/"
+    },
+    "benchmark_url": "https://frontier-rsi.org/",
+    "benchmark_label": "frontier-rsi.org"
+  },
+  {
     "slug": "openworldengineer",
     "name": "OpenWorldEngineer",
     "creator": "Mercor",

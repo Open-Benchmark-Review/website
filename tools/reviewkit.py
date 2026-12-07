@@ -271,7 +271,7 @@ SCRIPT = '''<script>
 
 def write_page(slug, name, reviewed, creator, version, lede, found, errors, cases, disclaimer, notes,
                extra_script='', cases_intro='', verdict='Flawed', errors_heading='All errors',
-               show_first=SHOW_FIRST):
+               show_first=SHOW_FIRST, appendix=None):
     """Write content/reviews/<slug>.html.
 
     lede: one paragraph (html) saying what the benchmark is.
@@ -280,12 +280,19 @@ def write_page(slug, name, reviewed, creator, version, lede, found, errors, case
     cases: list of (id, heading, body html); cases_intro: optional one or two sentences under the heading.
     disclaimer: one paragraph (html).
     notes: list of (id, html); cite them in the text with <sup><a href="#id">a</a></sup>.
+    appendix: optional (heading, lead html, rows) shown after the notes; rows as for errors_list().
     """
     found_html = ''.join(f'<li>{f}</li>' for f in found)
     cases_html = ''.join(f'<div class="case" id="{cid}"><h3>{head}</h3>{body}</div>' for cid, head, body in cases)
     notes_html = ''.join(f'<li id="{nid}">{txt}</li>' for nid, txt in notes)
     case_toc = '<li><a href="#case-studies">Case studies</a></li>' if cases else ''
     intro = f'<p class="cintro">{cases_intro}</p>' if cases_intro else ''
+    app_toc = app_sec = ''
+    if appendix:
+        app_head, app_lead, app_rows = appendix
+        app_toc = '<li><a href="#appendix">Appendix</a></li>'
+        app_sec = (f'<section id="appendix" aria-label="Appendix"><h2>{app_head}</h2><p class="elead">{app_lead}</p>'
+                   f'{errors_list(app_rows, "h3", 0, float("inf"))}</section>')
     case_sec = (f'<section id="case-studies" aria-label="Case studies"><h2>Case studies</h2>{intro}{cases_html}</section>'
                 if cases else '')
     page = f'''<title>{name} Review</title>
@@ -306,7 +313,7 @@ def write_page(slug, name, reviewed, creator, version, lede, found, errors, case
         {case_toc}
         <li><a href="#errors">{errors_heading}</a></li>
         <li><a href="#disclaimer">Disclaimer</a></li>
-        <li><a href="#notes">Notes</a></li>
+        <li><a href="#notes">Notes</a></li>{app_toc}
       </ol>
     </nav>
     <main>
@@ -330,7 +337,7 @@ def write_page(slug, name, reviewed, creator, version, lede, found, errors, case
         <ol class="notes" style="list-style-type: lower-alpha">{notes_html}</ol>
         <h3>Cite</h3>
         <div class="cite">Open Benchmark Review (2026), "{name}: Benchmark Review". Reviewed {reviewed}. {REPO.replace("https://", "")}</div>
-      </section>
+      </section>{app_sec}
 {SCRIPT}
 {extra_script}
     </main>

@@ -38,6 +38,17 @@ SITE = json.load(open(os.path.join(CONTENT, "site.json"), encoding="utf-8"))
 BENCH = json.load(open(os.path.join(CONTENT, "benchmarks.json"), encoding="utf-8"))
 SECTIONS = SITE["sections"]
 NAME, REPO, EMAIL, DOMAIN = SITE["name"], SITE["repo"].rstrip("/"), SITE["email"], SITE["domain"]
+X_URL = SITE.get("x", "")  # the X (Twitter) profile, e.g. https://x.com/<handle>
+X_LOGO = ('<svg class="xlogo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" '
+          'd="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08'
+          'l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>')
+
+
+def x_link(cls="xlink", text=""):
+    if not X_URL:
+        return ""
+    return (f'<a class="{cls}" href="{X_URL}" aria-label="{NAME} on X" rel="me noopener">{X_LOGO}'
+            + (f'<span>{text}</span>' if text else "") + "</a>")
 BASE_URL = f"https://{DOMAIN}"
 
 
@@ -71,7 +82,7 @@ def header(prefix, current):
     nav = "".join(f'<a href="{prefix}{h}"{cur if t == current else ""}>{t}</a>' for h, t in links)
     return (f'<a class="skip" href="#main">Skip to content</a>'
             f'<header class="site-header"><div class="container"><a class="brand" href="{prefix}index.html">'
-            f'{mark(40, label=False)}<span>{NAME}</span></a><nav class="site-nav" aria-label="Site">{nav}</nav>'
+            f'{mark(40, label=False)}<span>{NAME}</span></a><nav class="site-nav" aria-label="Site">{nav}{x_link("xlink xnav")}</nav>'
             f'</div></header>')
 
 
@@ -81,7 +92,7 @@ def footer(prefix):
             f'<p>{NAME} publishes independent reviews of AI benchmarks against a public rubric, with the evidence '
             f'for every finding.</p></div><nav aria-label="Footer">{sec}'
             f'<a href="{prefix}methodology.html">Methodology</a><a href="{prefix}submit.html">Submit a review</a>'
-            f'<a href="{prefix}about.html">About</a><a href="{REPO}">GitHub</a></nav>'
+            f'<a href="{prefix}about.html">About</a><a href="{REPO}">GitHub</a>{x_link("xlink", "@OpenBenchReview")}</nav>'
             f'<p class="fine">{NAME} is not affiliated '
             f'with or endorsed by Epoch AI. Contact: <a class="mono" href="mailto:{EMAIL}">{EMAIL}</a></p></div></footer>')
 

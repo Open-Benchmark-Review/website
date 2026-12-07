@@ -464,3 +464,9 @@ sup { line-height: 0; }
 .case h3 a { color: inherit; text-decoration: none; }
 .case h3 a:hover { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
 p.cintro { max-width: 62ch; color: var(--ink-2); margin: 0 0 22px; }
+
+/* X profile link: logo in the header nav, logo + label in the footer */
+.xlink { display: inline-flex; align-items: center; gap: 6px; }
+.xlink .xlogo { width: 16px; height: 16px; flex: none; }
+.site-nav .xnav { color: var(--ink); }
+.site-nav .xnav .xlogo { width: 18px; height: 18px; }
