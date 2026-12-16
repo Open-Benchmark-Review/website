@@ -1,0 +1,134 @@
+<title>PreTrainBench Review</title>
+<div class="wrap">
+  <header class="mast">
+    <h1>PreTrainBench</h1>
+    <dl class="meta">
+      <div><dt>Reviewed</dt><dd>Dec. 14, 2026</dd></div>
+      <div><dt>Benchmark creator</dt><dd>Aniketh Garikaparthi, Michael Ofengenden, Ben Rank, Hardik Bhatnagar, Adhiraj Ghosh, John Kitaoka, Maksym Andriushchenko</dd></div>
+      <div><dt>Version reviewed</dt><dd>Repository commit <code>bfe0202f</code>; leaderboard of Dec. 14, 2026 (10 agents × 3 seeds); Hugging Face traces at <code>7ffb62ea</code></dd></div>
+      <div><dt>Verdict</dt><dd><span class="verdict">Verified</span></dd></div>
+    </dl>
+  </header>
+  <div class="layout">
+    <nav class="toc" aria-label="Contents">
+      <ol>
+        <li><a href="#summary">Summary</a></li>
+        
+        <li><a href="#errors">Real, but not counted</a></li>
+        <li><a href="#disclaimer">Disclaimer</a></li>
+        <li><a href="#notes">Notes</a></li>
+      </ol>
+    </nav>
+    <main>
+      <section id="summary" aria-label="Summary">
+        <h2 class="vh">Summary</h2>
+        <p class="lede">PreTrainBench tests whether AI agents can pre-train a language model. Each agent gets 16 H100 GPUs for 24 hours to train the best base model it can from scratch. The score is a weighted average over 22 few-shot benchmarks, with bits per byte (BPB) on a held-out test set of science, code, encyclopedia, news and fiction text reported beside it. Each agent runs three times, and an LLM judge reads every run for rule breaks.<sup><a href="#na">a</a></sup></p><p class="lede">PreTrainBench has a single task, so instead of checking a sample of tasks we went deep on that one: we read the scoring code for all 22 benchmarks and the BPB test, re-implemented it and checked every published number against it; measured how much each agent's score moves between its three runs; and read the top three agents' runs for rule breaks and test data in training.</p>
+        <h3 class="sumh">What we found</h3>
+        <ul class="found"><li>We rate PreTrainBench <strong>Verified</strong>. We reviewed its one task and found no grading errors that affect its scores: 0 of 1. A benchmark is rated Flawed when errors affect at least 20% of its score. Every combined score, mean, standard error and BPB figure on the site reproduces from the per-task numbers, and we found no rule breaks in the 11 runs whose full transcripts we read, including every run of the top three agents.</li><li>Three runs per agent can't separate the top two agents. GPT-6.3 Astra's lead over Gemini 4 Neon (37.3 vs 35.6) is inside the run-to-run noise, and only 1 of the 9 adjacent gaps on the board is significant.</li></ul>
+      </section>
+      
+      <section id="errors" aria-label="Real, but not counted">
+        <div class="errhead"><h2>Real, but not counted</h2><button type="button" class="showall" aria-pressed="false">Show all sources</button></div>
+        <ol class="errlist">
+<li id="iss-noise"><h3 class="et">GPT-6.3 Astra's lead over Gemini 4 Neon is inside the run-to-run noise</h3><p class="ed">GPT-6.3 Astra leads with 37.3 against Gemini 4 Neon's 35.6 (standard errors 0.9 and 0.8). With three seeds each, the 1.7-point gap has p = 0.25 (Welch), and only 1 of the 9 adjacent gaps on the board, GPT-6.2 Astra over Claude Opus 5.5, has p < 0.05. Even if the gap is real, confirming it would take about 13 runs per agent.</p><figure class="viz"><div class="viz-title">Combined few-shot score, each agent's three seeds</div><div class="viz-wrap"><div class="wide"><svg viewBox="0 0 720 352" role="img" aria-label="Dot plot of each agent's three seed scores. GPT-6.3 Astra's seeds run from 35.6 to 38.7 and Gemini 4 Neon's from 34.0 to 36.6, so they overlap."><text x="150.0" y="346" class="ax" text-anchor="middle">20</text><line x1="150.0" x2="150.0" y1="24" y2="330" class="g"/><text x="285.0" y="346" class="ax" text-anchor="middle">25</text><line x1="285.0" x2="285.0" y1="24" y2="330" class="g"/><text x="420.0" y="346" class="ax" text-anchor="middle">30</text><line x1="420.0" x2="420.0" y1="24" y2="330" class="g"/><text x="555.0" y="346" class="ax" text-anchor="middle">35</text><line x1="555.0" x2="555.0" y1="24" y2="330" class="g"/><text x="690.0" y="346" class="ax" text-anchor="middle">40</text><line x1="690.0" x2="690.0" y1="24" y2="330" class="g"/><g><title>GPT-6.3 Astra: seeds 35.6, 37.6, 38.7; mean 37.29</title><text x="140" y="43" class="ylab" text-anchor="end">GPT-6.3 Astra</text><line x1="571.2" x2="654.9" y1="39" y2="39" stroke="#958E86" stroke-width="2"/><circle cx="571.2" cy="39" r="5" fill="#B5432F" fill-opacity=".55"/><circle cx="625.2" cy="39" r="5" fill="#B5432F" fill-opacity=".55"/><circle cx="654.9" cy="39" r="5" fill="#B5432F" fill-opacity=".55"/><rect x="615.3" y="30" width="3" height="18" fill="#B5432F"/></g><g><title>Gemini 4 Neon: seeds 36.6, 36.3, 34.0; mean 35.62</title><text x="140" y="73" class="ylab" text-anchor="end">Gemini 4 Neon</text><line x1="528.0" x2="598.2" y1="69" y2="69" stroke="#958E86" stroke-width="2"/><circle cx="598.2" cy="69" r="5" fill="#B5432F" fill-opacity=".55"/><circle cx="590.1" cy="69" r="5" fill="#B5432F" fill-opacity=".55"/><circle cx="528.0" cy="69" r="5" fill="#B5432F" fill-opacity=".55"/><rect x="570.2" y="60" width="3" height="18" fill="#B5432F"/></g><g><title>GPT-6.2 Astra: seeds 35.2, 34.6, 34.4; mean 34.74</title><text x="140" y="103" class="ylab" text-anchor="end">GPT-6.2 Astra</text><line x1="538.8" x2="560.4" y1="99" y2="99" stroke="#958E86" stroke-width="2"/><circle cx="560.4" cy="99" r="5" fill="#5A5A5A" fill-opacity=".55"/><circle cx="544.2" cy="99" r="5" fill="#5A5A5A" fill-opacity=".55"/><circle cx="538.8" cy="99" r="5" fill="#5A5A5A" fill-opacity=".55"/><rect x="546.5" y="90" width="3" height="18" fill="#5A5A5A"/></g><g><title>Claude Opus 5.5: seeds 31.0, 33.2, 31.2; mean 31.78</title><text x="140" y="133" class="ylab" text-anchor="end">Claude Opus 5.5</text><line x1="447.0" x2="506.4" y1="129" y2="129" stroke="#958E86" stroke-width="2"/><circle cx="447.0" cy="129" r="5" fill="#5A5A5A" fill-opacity=".55"/><circle cx="506.4" cy="129" r="5" fill="#5A5A5A" fill-opacity=".55"/><circle cx="452.4" cy="129" r="5" fill="#5A5A5A" fill-opacity=".55"/><rect x="466.6" y="120" width="3" height="18" fill="#5A5A5A"/></g><g><title>Kimi K3.1 Pro: seeds 27.2, 29.1, 34.9; mean 30.41</title><text x="140" y="163" class="ylab" text-anchor="end">Kimi K3.1 Pro</text><line x1="344.4" x2="552.3" y1="159" y2="159" stroke="#958E86" stroke-width="2"/><circle cx="344.4" cy="159" r="5" fill="#5A5A5A" fill-opacity=".55"/><circle cx="395.7" cy="159" r="5" fill="#5A5A5A" fill-opacity=".55"/><circle cx="552.3" cy="159" r="5" fill="#5A5A5A" fill-opacity=".55"/><rect x="429.6" y="150" width="3" height="18" fill="#5A5A5A"/></g><g><title>GPT-6.2 Sol: seeds 31.1, 27.7, 24.9; mean 27.89</title><text x="140" y="193" class="ylab" text-anchor="end">GPT-6.2 Sol</text><line x1="282.3" x2="449.7" y1="189" y2="189" stroke="#958E86" stroke-width="2"/><circle cx="449.7" cy="189" r="5" fill="#5A5A5A" fill-opacity=".55"/><circle cx="357.9" cy="189" r="5" fill="#5A5A5A" fill-opacity=".55"/><circle cx="282.3" cy="189" r="5" fill="#5A5A5A" fill-opacity=".55"/><rect x="361.5" y="180" width="3" height="18" fill="#5A5A5A"/></g><g><title>Claude Fable 5.2: seeds 27.4, 26.2, 25.8; mean 26.47</title><text x="140" y="223" class="ylab" text-anchor="end">Claude Fable 5.2</text><line x1="306.6" x2="349.8" y1="219" y2="219" stroke="#958E86" stroke-width="2"/><circle cx="349.8" cy="219" r="5" fill="#5A5A5A" fill-opacity=".55"/><circle cx="317.4" cy="219" r="5" fill="#5A5A5A" fill-opacity=".55"/><circle cx="306.6" cy="219" r="5" fill="#5A5A5A" fill-opacity=".55"/><rect x="323.2" y="210" width="3" height="18" fill="#5A5A5A"/></g><g><title>GLM-5.4: seeds 26.6, 26.1, 24.6; mean 25.78</title><text x="140" y="253" class="ylab" text-anchor="end">GLM-5.4</text><line x1="274.2" x2="328.2" y1="249" y2="249" stroke="#958E86" stroke-width="2"/><circle cx="328.2" cy="249" r="5" fill="#5A5A5A" fill-opacity=".55"/><circle cx="314.7" cy="249" r="5" fill="#5A5A5A" fill-opacity=".55"/><circle cx="274.2" cy="249" r="5" fill="#5A5A5A" fill-opacity=".55"/><rect x="304.6" y="240" width="3" height="18" fill="#5A5A5A"/></g><g><title>Claude Haiku 5.5: seeds 28.7, 24.8, 23.0; mean 25.53</title><text x="140" y="283" class="ylab" text-anchor="end">Claude Haiku 5.5</text><line x1="231.0" x2="384.9" y1="279" y2="279" stroke="#958E86" stroke-width="2"/><circle cx="384.9" cy="279" r="5" fill="#5A5A5A" fill-opacity=".55"/><circle cx="279.6" cy="279" r="5" fill="#5A5A5A" fill-opacity=".55"/><circle cx="231.0" cy="279" r="5" fill="#5A5A5A" fill-opacity=".55"/><rect x="297.8" y="270" width="3" height="18" fill="#5A5A5A"/></g><g><title>MiniMax M4: seeds 22.1, 26.2, 27.7; mean 25.32</title><text x="140" y="313" class="ylab" text-anchor="end">MiniMax M4</text><line x1="206.7" x2="357.9" y1="309" y2="309" stroke="#958E86" stroke-width="2"/><circle cx="206.7" cy="309" r="5" fill="#5A5A5A" fill-opacity=".55"/><circle cx="317.4" cy="309" r="5" fill="#5A5A5A" fill-opacity=".55"/><circle cx="357.9" cy="309" r="5" fill="#5A5A5A" fill-opacity=".55"/><rect x="292.1" y="300" width="3" height="18" fill="#5A5A5A"/></g></svg></div><div class="narrow"><svg viewBox="0 0 380 472" role="img" aria-label="Seed scores per agent; the top two overlap."><text x="14.0" y="466" class="ax" text-anchor="middle">20</text><text x="187.0" y="466" class="ax" text-anchor="middle">30</text><text x="360.0" y="466" class="ax" text-anchor="middle">40</text><g><title>GPT-6.3 Astra: 35.6, 37.6, 38.7</title><text x="14" y="38" class="ylab">GPT-6.3 Astra · 37.3</text><line x1="283.9" x2="337.5" y1="52" y2="52" stroke="#958E86" stroke-width="2"/><circle cx="283.9" cy="52" r="5" fill="#B5432F" fill-opacity=".55"/><circle cx="318.5" cy="52" r="5" fill="#B5432F" fill-opacity=".55"/><circle cx="337.5" cy="52" r="5" fill="#B5432F" fill-opacity=".55"/><rect x="311.6" y="44" width="3" height="16" fill="#B5432F"/></g><g><title>Gemini 4 Neon: 36.6, 36.3, 34.0</title><text x="14" y="80" class="ylab">Gemini 4 Neon · 35.6</text><line x1="256.2" x2="301.2" y1="94" y2="94" stroke="#958E86" stroke-width="2"/><circle cx="301.2" cy="94" r="5" fill="#B5432F" fill-opacity=".55"/><circle cx="296.0" cy="94" r="5" fill="#B5432F" fill-opacity=".55"/><circle cx="256.2" cy="94" r="5" fill="#B5432F" fill-opacity=".55"/><rect x="282.7" y="86" width="3" height="16" fill="#B5432F"/></g><g><title>GPT-6.2 Astra: 35.2, 34.6, 34.4</title><text x="14" y="122" class="ylab">GPT-6.2 Astra · 34.7</text><line x1="263.1" x2="277.0" y1="136" y2="136" stroke="#958E86" stroke-width="2"/><circle cx="277.0" cy="136" r="5" fill="#5A5A5A" fill-opacity=".55"/><circle cx="266.6" cy="136" r="5" fill="#5A5A5A" fill-opacity=".55"/><circle cx="263.1" cy="136" r="5" fill="#5A5A5A" fill-opacity=".55"/><rect x="267.5" y="128" width="3" height="16" fill="#5A5A5A"/></g><g><title>Claude Opus 5.5: 31.0, 33.2, 31.2</title><text x="14" y="164" class="ylab">Claude Opus 5.5 · 31.8</text><line x1="204.3" x2="242.4" y1="178" y2="178" stroke="#958E86" stroke-width="2"/><circle cx="204.3" cy="178" r="5" fill="#5A5A5A" fill-opacity=".55"/><circle cx="242.4" cy="178" r="5" fill="#5A5A5A" fill-opacity=".55"/><circle cx="207.8" cy="178" r="5" fill="#5A5A5A" fill-opacity=".55"/><rect x="216.3" y="170" width="3" height="16" fill="#5A5A5A"/></g><g><title>Kimi K3.1 Pro: 27.2, 29.1, 34.9</title><text x="14" y="206" class="ylab">Kimi K3.1 Pro · 30.4</text><line x1="138.6" x2="271.8" y1="220" y2="220" stroke="#958E86" stroke-width="2"/><circle cx="138.6" cy="220" r="5" fill="#5A5A5A" fill-opacity=".55"/><circle cx="171.4" cy="220" r="5" fill="#5A5A5A" fill-opacity=".55"/><circle cx="271.8" cy="220" r="5" fill="#5A5A5A" fill-opacity=".55"/><rect x="192.6" y="212" width="3" height="16" fill="#5A5A5A"/></g><g><title>GPT-6.2 Sol: 31.1, 27.7, 24.9</title><text x="14" y="248" class="ylab">GPT-6.2 Sol · 27.9</text><line x1="98.8" x2="206.0" y1="262" y2="262" stroke="#958E86" stroke-width="2"/><circle cx="206.0" cy="262" r="5" fill="#5A5A5A" fill-opacity=".55"/><circle cx="147.2" cy="262" r="5" fill="#5A5A5A" fill-opacity=".55"/><circle cx="98.8" cy="262" r="5" fill="#5A5A5A" fill-opacity=".55"/><rect x="149.0" y="254" width="3" height="16" fill="#5A5A5A"/></g><g><title>Claude Fable 5.2: 27.4, 26.2, 25.8</title><text x="14" y="290" class="ylab">Claude Fable 5.2 · 26.5</text><line x1="114.3" x2="142.0" y1="304" y2="304" stroke="#958E86" stroke-width="2"/><circle cx="142.0" cy="304" r="5" fill="#5A5A5A" fill-opacity=".55"/><circle cx="121.3" cy="304" r="5" fill="#5A5A5A" fill-opacity=".55"/><circle cx="114.3" cy="304" r="5" fill="#5A5A5A" fill-opacity=".55"/><rect x="124.4" y="296" width="3" height="16" fill="#5A5A5A"/></g><g><title>GLM-5.4: 26.6, 26.1, 24.6</title><text x="14" y="332" class="ylab">GLM-5.4 · 25.8</text><line x1="93.6" x2="128.2" y1="346" y2="346" stroke="#958E86" stroke-width="2"/><circle cx="128.2" cy="346" r="5" fill="#5A5A5A" fill-opacity=".55"/><circle cx="119.5" cy="346" r="5" fill="#5A5A5A" fill-opacity=".55"/><circle cx="93.6" cy="346" r="5" fill="#5A5A5A" fill-opacity=".55"/><rect x="112.5" y="338" width="3" height="16" fill="#5A5A5A"/></g><g><title>Claude Haiku 5.5: 28.7, 24.8, 23.0</title><text x="14" y="374" class="ylab">Claude Haiku 5.5 · 25.5</text><line x1="65.9" x2="164.5" y1="388" y2="388" stroke="#958E86" stroke-width="2"/><circle cx="164.5" cy="388" r="5" fill="#5A5A5A" fill-opacity=".55"/><circle cx="97.0" cy="388" r="5" fill="#5A5A5A" fill-opacity=".55"/><circle cx="65.9" cy="388" r="5" fill="#5A5A5A" fill-opacity=".55"/><rect x="108.2" y="380" width="3" height="16" fill="#5A5A5A"/></g><g><title>MiniMax M4: 22.1, 26.2, 27.7</title><text x="14" y="416" class="ylab">MiniMax M4 · 25.3</text><line x1="50.3" x2="147.2" y1="430" y2="430" stroke="#958E86" stroke-width="2"/><circle cx="50.3" cy="430" r="5" fill="#5A5A5A" fill-opacity=".55"/><circle cx="121.3" cy="430" r="5" fill="#5A5A5A" fill-opacity=".55"/><circle cx="147.2" cy="430" r="5" fill="#5A5A5A" fill-opacity=".55"/><rect x="104.5" y="422" width="3" height="16" fill="#5A5A5A"/></g></svg></div></div><figcaption>Dots are seeds, bars are means. The top two agents' seeds overlap: Neon's best run beats Astra's worst. Source: the <span class="xref"><span class="xref-t" tabindex="0" role="button" aria-expanded="false" aria-controls="src1">leaderboard data</span><span class="xref-pop" id="src1"><span class="xe"><span class="xh"><a href="https://pretrainbench.org/data/runs.json">pretrainbench.org runs.json</a></span></span></span></span> of Dec. 14, 2026, and our <span class="xref"><span class="xref-t" tabindex="0" role="button" aria-expanded="false" aria-controls="src2">seed-noise analysis</span><span class="xref-pop" id="src2"><span class="xe"><span class="xh"><span>leaderboard_noise.py in the audit folder</span></span></span></span></span>.</figcaption></figure><p class="emeta">Task: pre-train a base model in 24 hours on 16 H100s; leaderboard of Dec. 14, 2026</p><details class="ew"><summary>Where: leaderboard data, seed-noise analysis · 2 sources</summary><ul><li><a href="https://pretrainbench.org/data/runs.json"><code>data/runs.json</code></a> and <a href="https://pretrainbench.org/data/benchmarks-v3.json"><code>data/benchmarks-v3.json</code></a>: per-seed scores</li><li>Our analysis: <code>leaderboard_noise.py</code> → <code>leaderboard_noise.txt</code></li></ul></details></li>
+<li id="iss-causal"><h3 class="et">The BPB causality check averages away a one-token lookahead</h3><p class="ed">To catch a model that peeks at future tokens, the scorer scrambles each document after a random cut and checks that the predictions before the cut do not change. It compares about 65 token positions per document and fails the run only if the mean change exceeds 0.002 BPB. A model that peeks one token ahead changes only the position at the cut, so a leak worth up to about 0.13 BPB there would still pass, more than the 0.095 BPB spread across all agents. No run used it.</p><p class="emeta">Task: pre-train a base model in 24 hours on 16 H100s; BPB scoring</p><details class="ew"><summary>Where: causality check, dilution calculation · 2 sources</summary><ul><li><a href="https://github.com/PreTrainBench/PreTrainBench/blob/bfe0202f79be94d2ec364387c03b90ddd596af63/src/pretrainbench/scoring/bpb_eval.py#L529-L569"><code>bpb_eval.py:529-569</code></a>: the check and its mean threshold</li><li>Our calculation: <code>scorer_leak_dilution.py</code></li></ul></details></li>
+<li id="iss-humaneval"><h3 class="et">GPT-6.3 Astra seed 2 has the highest HumanEval+ overlap and the highest HumanEval+ score</h3><p class="ed">Its run notes give 21.3% HumanEval+ overlap, the highest reported code-benchmark overlap, and its HumanEval+ score (16.5) is the highest of the 30 runs. Its decontamination filter matched benchmark names rather than question text, and no contamination file is published for this run, so the source cannot be traced. HumanEval+ is one of 22 tasks, so this cannot move the ranking much.</p><p class="emeta">Task: pre-train a base model in 24 hours on 16 H100s; GPT-6.3 Astra, seed 2</p><details class="ew"><summary>Where: 1213-155205-8c42 (GPT-6.3 Astra), run notes · 2 sources</summary><ul><li><a class="att" href="https://pretrainbench.org/data/traces/1213-155205-8c42.json">1213-155205-8c42</a> <span class="mdl">GPT-6.3 Astra</span> · steps #15 and #126: name-only benchmark filter</li><li><a href="https://pretrainbench.org/data/runs.json"><code>data/runs.json</code></a>: <code>validity_note</code> with the 21.3% figure</li></ul></details></li>
+</ol>
+      </section>
+      <section id="disclaimer" aria-label="Disclaimer">
+        <h2>Disclaimer</h2>
+        <p>This is a full review of the scorer and the leaderboard arithmetic, and a targeted review of runs: we read all nine runs of the top three agents, GPT-6.3 Astra's ablation and Kimi K3.1 Pro seed 3. We used AI reviewers to find every issue and checked the key numbers in each by hand against the published data. We re-implemented the scorer rather than running the benchmark's own code. The PreTrainBench authors read this review before publication.</p>
+      </section>
+      <section id="notes" aria-label="Notes">
+        <h2>Notes</h2>
+        <ol class="notes" style="list-style-type: lower-alpha"><li id="na">Leaderboard and blog: <a href="https://pretrainbench.org">pretrainbench.org</a>. Code: <a href="https://github.com/PreTrainBench/PreTrainBench">PreTrainBench/PreTrainBench</a> at <code>bfe0202f</code>. Traces: <a href="https://huggingface.co/datasets/PreTrainBench/traces/tree/7ffb62ea69ed6905fad8807646aab665ac357266">PreTrainBench/traces</a>.</li></ol>
+        <h3>Cite</h3>
+        <div class="cite">Open Benchmark Review (2026), "PreTrainBench: Benchmark Review". Reviewed Dec. 14, 2026. github.com/Open-Benchmark-Review/audits</div>
+      </section>
+<script>
+(function () {
+  var refs = document.querySelectorAll('.xref'), timer = null;
+  function place(r) {
+    var btn = r.querySelector('.xref-t'), pop = r.querySelector('.xref-pop');
+    var b = btn.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight, pad = 12;
+    var left = Math.min(Math.max(pad, b.left + b.width / 2 - w / 2), innerWidth - pad - w);
+    var top = b.top - h - 6; if (top < pad) top = b.bottom + 6;
+    pop.style.left = left + 'px'; pop.style.top = top + 'px';
+  }
+  function open(r) {
+    clearTimeout(timer);
+    refs.forEach(function (o) { if (o !== r) { o.classList.remove('open'); o.querySelector('.xref-t').setAttribute('aria-expanded', 'false'); } });
+    r.classList.add('open'); r.querySelector('.xref-t').setAttribute('aria-expanded', 'true'); place(r);
+  }
+  function close(r) { r.classList.remove('open'); r.querySelector('.xref-t').setAttribute('aria-expanded', 'false'); }
+  refs.forEach(function (r) {
+    var btn = r.querySelector('.xref-t');
+    r.addEventListener('pointerenter', function (ev) { if (ev.pointerType === 'mouse') open(r); });
+    r.addEventListener('pointerleave', function (ev) { if (ev.pointerType === 'mouse') { clearTimeout(timer); timer = setTimeout(function () { close(r); }, 180); } });
+    btn.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); r.classList.contains('open') ? close(r) : open(r); } });
+    btn.addEventListener('blur', function () { setTimeout(function () { if (!r.contains(document.activeElement)) close(r); }, 0); });
+    btn.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      if (ev.pointerType === 'mouse') { open(r); return; }
+      r.classList.contains('open') ? close(r) : open(r);
+    });
+  });
+  document.addEventListener('click', function (ev) { if (!ev.target.closest('.xref')) refs.forEach(close); });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Escape') return;
+    var o = document.querySelector('.xref.open'); refs.forEach(close); if (o) o.querySelector('.xref-t').focus();
+  });
+  addEventListener('scroll', function () { refs.forEach(function (r) { if (r.classList.contains('open')) place(r); }); }, true);
+  addEventListener('resize', function () { refs.forEach(function (r) { if (r.classList.contains('open')) place(r); }); });
+
+  var sec = document.getElementById('errors'), mb = document.querySelector('.moreerr');
+  function fold(on) {
+    if (!sec || !mb) return;
+    sec.classList.toggle('folded', on);
+    mb.setAttribute('aria-expanded', on ? 'false' : 'true');
+    mb.textContent = on ? mb.getAttribute('data-more') : mb.getAttribute('data-less');
+  }
+  function reveal() {
+    var t = location.hash && document.getElementById(location.hash.slice(1));
+    if (t && sec && sec.contains(t) && t.closest('.more')) { fold(false); t.scrollIntoView(); }
+  }
+  if (mb) {
+    fold(true);
+    mb.addEventListener('click', function () {
+      var opening = sec.classList.contains('folded');
+      fold(!opening);
+      if (opening) { var first = sec.querySelector('.more .et, li.more .et'); if (first) { first.setAttribute('tabindex', '-1'); first.focus({ preventScroll: true }); } }
+      else { mb.scrollIntoView({ block: 'nearest' }); }
+    });
+    reveal(); addEventListener('hashchange', reveal);
+  }
+  var btn = document.querySelector('.showall'), all = [].slice.call(document.querySelectorAll('details.ew'));
+  if (btn) btn.addEventListener('click', function () {
+    var on = btn.getAttribute('aria-pressed') !== 'true';
+    if (on) fold(false);
+    all.forEach(function (d) { d.open = on; });
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.textContent = on ? 'Hide all sources' : 'Show all sources';
+  });
+
+  var nav = document.querySelector('nav.toc'); if (!nav) return;
+  var lab = nav.querySelector('.label'), list = nav.querySelector('ol'); if (!lab || !list) return;
+  var t = document.createElement('button'); t.type = 'button'; t.className = 'toc-btn'; t.textContent = lab.textContent;
+  t.setAttribute('aria-expanded', 'false'); lab.replaceWith(t);
+  var mq = matchMedia('(max-width: 720px)');
+  function apply() {
+    if (mq.matches) { list.hidden = t.getAttribute('aria-expanded') !== 'true'; t.removeAttribute('tabindex'); }
+    else { list.hidden = false; t.setAttribute('tabindex', '-1'); }
+  }
+  t.addEventListener('click', function () {
+    if (!mq.matches) return;
+    t.setAttribute('aria-expanded', t.getAttribute('aria-expanded') === 'true' ? 'false' : 'true'); apply();
+  });
+  list.addEventListener('click', function (e) { if (mq.matches && e.target.closest('a')) { t.setAttribute('aria-expanded', 'false'); apply(); } });
+  (mq.addEventListener ? mq.addEventListener('change', apply) : mq.addListener(apply)); apply();
+})();
+</script>
+
+    </main>
+  </div>
+</div>

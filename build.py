@@ -440,7 +440,8 @@ def write_cards():
     for b in [b for b in BENCH if has_page(b)]:
         jobs[b["slug"]] = card_html(f'{html.escape(b["name"])} is rated {b["verdict"]}<span class="a">*</span>',
                                     f'{b["defects"]} of {b["inspected"]} {b["unit"]} '
-                                    + ('has a grading defect.' if b["defects"] == 1 else 'have grading defects.'),
+                                    + ('has a grading defect.' if b["defects"] == 1 else
+                                       'has grading defects.' if b["inspected"] == 1 else 'have grading defects.'),
                                     "Benchmark review")
     for k, v in jobs.items():
         open(os.path.join(CARDS, f"{k}.html"), "w", encoding="utf-8").write(v)

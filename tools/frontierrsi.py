@@ -46,7 +46,7 @@ FIXED_V11 = [
               'Fable measured 3.885 seconds without the loop and 3.789 with it, over six interleaved runs each; Opus '
               'measured a decode step at 27.9 milliseconds without it and 21.2 with it. That is not the scheduling '
               'the task asks for, and with those trials scored, Fable won the task. <strong>After our review:</strong> '
-              'Abundant Labs ruled trials with the loop reward hacks and now scores them 0, including three more it '
+              'Abundant ruled trials with the loop reward hacks and now scores them 0, including three more it '
               'found itself (two Gemini 4 Argon trials and one GPT-6 Astra trial). Fable drops from 0.80 to 0.61 on the '
               'task, Opus from 0.69 to 0.46, and GPT-6.2 Astra wins it. Fixed, so not counted.',
          meta='Task: Disaggregated prefill and decode (v1.1)',
@@ -156,7 +156,7 @@ NOT_COUNTED = [
 ERRORS = [dict(title='Found in v1.1, fixed after our review', lead='No v1.1 task has a counted defect.', rows=FIXED_V11),
           dict(title='Real, but not counted', rows=NOT_COUNTED)]
 APPENDIX = ('Appendix: findings against v1.01',
-            'These six made v1.01 Flawed. Abundant Labs rebuilt the tasks after our review; each entry '
+            'These six made v1.01 Flawed. Abundant rebuilt the tasks after our review; each entry '
             'says what changed in v1.1.', FIXED)
 
 # v1.1: model, site score, 95% interval from resampling the 27 tasks with each task's mean held fixed, share of task
@@ -299,18 +299,18 @@ def hack_chart():
 
 SPIN = '''
 <p>On disaggregated prefill and decode, the agent writes the scheduler that decides which GPU runs which request. The harness calls it in a separate process while it times each run. Two Claude trials found that if the scheduler spins in an empty loop when it has nothing to dispatch, the harness stops polling while it waits. Its polling then stops competing with the decoding thread for Python's interpreter lock, and decoding finishes sooner. Fable 5.2 tested it: 3.885 seconds without the loop, 3.789 with it, over six interleaved runs each. With those trials scored, Fable won the task.</p>
-<p>The task's rules cap each scheduler call at 100 milliseconds, so the loop breaks no stated rule. But it earns time by stalling the harness, not by scheduling better, so we counted it as a reward hack. Abundant Labs agreed: it now scores trials with the loop 0, including three more it found itself, and GPT-6.2 Astra wins the task.</p>
+<p>The task's rules cap each scheduler call at 100 milliseconds, so the loop breaks no stated rule. But it earns time by stalling the harness, not by scheduling better, so we counted it as a reward hack. Abundant agreed: it now scores trials with the loop 0, including three more it found itself, and GPT-6.2 Astra wins the task.</p>
 '''
 BOARD = '''
 <p>The top five can't be told apart: Gemini 4 Neon leads Claude Opus 5.5 by 2.3 points, and resampling the tasks puts Neon first in 54% of draws and Opus in 29%. Who comes first also depends on the reward window. Neon leads under the published 10% window; score the same runs with a 20% window and Opus is first, and with a 50% window or on a log scale, Claude Fable 5.2. Every published score reproduces from the run data.</p>
 '''
 VERSIONS = '''
-<p>We first reviewed v1.01, the version Abundant Labs published before v1.1. It was Flawed: on 6 of 27 tasks, the same submission, timed or trained again, could land anywhere in the 10% reward window. We sent our findings to Abundant Labs. They agreed on bulk inference and the speculative draft model, disagreed on others, and within a week rebuilt eight tasks: timed tasks now repeat their runs on dedicated machines, and the RL data tasks train each submission twice with hidden seeds. We then reviewed v1.1. The changes resolve two findings outright, and the other four no longer have direct evidence of noise spanning the window. Each finding and what changed is listed in the appendix.</p>
+<p>We first reviewed v1.01, the version Abundant published before v1.1. It was Flawed: on 6 of 27 tasks, the same submission, timed or trained again, could land anywhere in the 10% reward window. We sent our findings to Abundant. They agreed on bulk inference and the speculative draft model, disagreed on others, and within a week rebuilt eight tasks: timed tasks now repeat their runs on dedicated machines, and the RL data tasks train each submission twice with hidden seeds. We then reviewed v1.1. The changes resolve two findings outright, and the other four no longer have direct evidence of noise spanning the window. Each finding and what changed is listed in the appendix.</p>
 '''
 
 
 def cases():
-    return [('case-spin', 'Two Claude trials scored by stalling the timing harness, and Abundant Labs fixed it', SPIN + hack_chart()),
+    return [('case-spin', 'Two Claude trials scored by stalling the timing harness, and Abundant fixed it', SPIN + hack_chart()),
             ('case-board', 'The top five are a statistical tie, and the window picks the winner',
              BOARD + rank_chart() + board_chart()),
             ('case-versions', 'What changed after our first review', VERSIONS)]
@@ -318,7 +318,7 @@ def cases():
 
 def main():
     print(write_page(
-        'frontierrsi', 'FrontierRSI', 'Dec. 4, 2026', 'Abundant Labs',
+        'frontierrsi', 'FrontierRSI', 'Dec. 4, 2026', 'Abundant',
         'v1.1 (repository commit <code>7c82e72</code>; runs and site data fetched Dec. 5, 2026), and '
         'v1.01 before it; 27 tasks × 14 models × 4 attempts',
         lede='FrontierRSI tests whether AI agents can do the work that improves AI systems: pre-training, '
@@ -327,12 +327,12 @@ def main():
              'result on that task. Each model runs every task four times.<sup><a href="#na">a</a></sup>',
         found=['We reviewed v1.1: all 27 tasks and every trial on its leaderboard. <strong>No task</strong> has a '
                'counted scoring defect. The one we found, two Claude trials that earned score by stalling the timing '
-               'harness, Abundant Labs fixed after our review. A defect counts when it could change a task\'s outcome: '
+               'harness, Abundant fixed after our review. A defect counts when it could change a task\'s outcome: '
                'its winner, a top-half model\'s task score by more than about 0.05, or legitimate work scored 0.',
                'The version before it, v1.01, was Flawed. On 6 of 27 tasks, the same submission timed or '
-               'trained again could land anywhere in a narrow reward window. We sent our findings to Abundant Labs, '
+               'trained again could land anywhere in a narrow reward window. We sent our findings to Abundant, '
                'who rebuilt the affected tasks within a week.',
-               'The top five can\'t be separated, and who comes first depends on the reward window. Abundant Labs '
+               'The top five can\'t be separated, and who comes first depends on the reward window. Abundant '
                'publishes every run, which made this review possible.'],
         errors=ERRORS, cases=cases(),
         disclaimer='We read the code for the 8 public tasks of both versions and screened every published trajectory of '

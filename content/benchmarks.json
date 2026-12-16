@@ -45,6 +45,52 @@
     "benchmark_label": "posttrainbench.com"
   },
   {
+    "slug": "pretrainbench",
+    "name": "PreTrainBench",
+    "creator": "PreTrainBench team",
+    "measures": "Agents pre-training the best base model they can from scratch in 24 hours on 16 H100s",
+    "verdict": "Verified",
+    "reviewed": "Dec. 14, 2026",
+    "defects": 0,
+    "inspected": 1,
+    "unit": "task",
+    "summary": "No grading errors; the top two agents are tied within seed-to-seed noise.",
+    "ranking": "GPT-6.3 Astra and Gemini 4 Neon can't be separated with three seeds; only 1 of 9 adjacent gaps is significant.",
+    "rubric": {
+     "reviewability": [
+      "cav",
+      "Partial",
+      "Harness versions and the test set's hash not public"
+     ],
+     "scoring": [
+      "pass",
+      "Pass",
+      "0/1 task; all published numbers reproduce"
+     ],
+     "consistency": [
+      "cav",
+      "Partial",
+      "11 unpublished harness commits behind the runs"
+     ],
+     "elicitation": [
+      "pass",
+      "Pass",
+      "Same GPUs and clock; vendor CLIs"
+     ],
+     "bias": [
+      "cav",
+      "Partial",
+      "Judge is the same family as three agents"
+     ]
+    },
+    "section": "rsi-benchmarks",
+    "creator_links": {
+      "PreTrainBench team": "https://github.com/PreTrainBench"
+    },
+    "benchmark_url": "https://pretrainbench.org",
+    "benchmark_label": "pretrainbench.org"
+  },
+  {
     "slug": "autoresearchexam",
     "name": "AutoResearchExam",
     "creator": "Bespoke Labs",
@@ -323,14 +369,14 @@
   {
     "slug": "frontierrsi",
     "name": "FrontierRSI",
-    "creator": "Abundant Labs",
+    "creator": "Abundant",
     "measures": "Agents improving AI systems: pre-training, post-training data and harnesses, serving and GPU kernels, scored against a fixed best result",
     "verdict": "Verified",
     "reviewed": "Dec. 4, 2026",
     "defects": 0,
     "inspected": 27,
     "unit": "tasks",
-    "summary": "No counted defects in v1.1: a reward hack we found (Claude trials stalling the timing harness) was fixed after our review. v1.01 was Flawed (6 of 27 tasks, noisy timing and training); Abundant Labs rebuilt those tasks after our review.",
+    "summary": "No counted defects in v1.1: a reward hack we found (Claude trials stalling the timing harness) was fixed after our review. v1.01 was Flawed (6 of 27 tasks, noisy timing and training); Abundant rebuilt those tasks after our review.",
     "ranking": "The top five can't be separated, and who comes first depends on the reward window: Gemini 4 Neon under the published 10%, Claude Opus 5.5 or Fable 5.2 under wider ones.",
     "rubric": {
       "reviewability": [
@@ -361,7 +407,7 @@
     },
     "section": "rsi-benchmarks",
     "creator_links": {
-      "Abundant Labs": "https://www.abundant.ai/"
+      "Abundant": "https://www.abundant.ai/"
     },
     "benchmark_url": "https://frontier-rsi.org/",
     "benchmark_label": "frontier-rsi.org"

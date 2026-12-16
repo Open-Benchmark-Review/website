@@ -131,7 +131,8 @@ def errors_list(rows, h='h3', start=0, show_first=SHOW_FIRST):
     for i, r in enumerate(rows):
         meta = f'<p class="emeta">{r["meta"]}</p>' if r.get('meta') else ''
         more = ' class="more"' if start + i >= show_first else ''
-        items += (f'<li id="{r["id"]}"{more}><{h} class="et">{r["title"]}</{h}><p class="ed">{r["desc"]}</p>{meta}'
+        items += (f'<li id="{r["id"]}"{more}><{h} class="et">{r["title"]}</{h}><p class="ed">{r["desc"]}</p>'
+                  f'{r.get("extra", "")}{meta}'
                   f'<details class="ew"><summary>{_where(r["sources"])}</summary><ul>'
                   + ''.join(f'<li>{s["html"]}</li>' for s in r['sources']) + '</ul></details></li>\n')
     return f'<ol class="errlist">\n{items}</ol>'
@@ -291,7 +292,8 @@ def write_page(slug, name, reviewed, creator, version, lede, found, errors, case
     if appendix:
         app_head, app_lead, app_rows = appendix
         app_toc = '<li><a href="#appendix">Appendix</a></li>'
-        app_sec = (f'<section id="appendix" aria-label="Appendix"><h2>{app_head}</h2><p class="elead">{app_lead}</p>'
+        lead_html = f'<p class="elead">{app_lead}</p>' if app_lead else ''
+        app_sec = (f'<section id="appendix" aria-label="Appendix"><h2>{app_head}</h2>{lead_html}'
                    f'{errors_list(app_rows, "h3", 0, float("inf"))}</section>')
     case_sec = (f'<section id="case-studies" aria-label="Case studies"><h2>Case studies</h2>{intro}{cases_html}</section>'
                 if cases else '')
